@@ -1,36 +1,54 @@
 GIT_DIR := $(shell git rev-parse --show-toplevel)
 include $(GIT_DIR)/device.sh
+include $(HARDWARE_HACKING_ROOT)/include/make/flavor.mk
 
-RESET_BIN_FILENAME=$(DEV_TAG_SC).reset.bin
-BIN_FILENAME=$(DEV_TAG_SC).bin
+OUTPUT_FILENAME=$(DEV_TAG_SC).$(FLAVOR_BIN_EXT)
 
-FW_DIR=$(GIT_DIR)/../../firmware-copyrighted/$(DEV_TAG)
-RESET_BIN_PATH=$(FW_DIR)/$(RESET_BIN_FILENAME)
-BIN_PATH=$(FW_DIR)/$(BIN_FILENAME)
+OUTPUT_DIR=$(HARDWARE_HACKING_ROOT)/firmware-copyrighted/$(DEV_TAG)
+OUTPUT_PATH=$(OUTPUT_DIR)/$(OUTPUT_FILENAME)
 
-LOG_PATH=$(GIT_DIR)/log/firmware.log
+FW_IMAGES_DIR=$(GIT_DIR)/firmware-images
+FW_IMAGES_LINK_PATH=$(FW_IMAGES_DIR)/$(OUTPUT_FILENAME)
+FW_IMAGES_HEX_PATH=FW_IMAGES_LINK_PATH.hex
+LOG_PATH=$(FW_IMAGES_DIR)/$(DEV_TAG_SC).$(FLAVOR_BIN_EXT).flashrom.log
 
 TEE=tee -a $(LOG_PATH)
 
-all:
+# Targets
+.PHONY: all
 
-reset: $(RESET_BIN_FILENAME)
+all: \
+	$(OUTPUT_DIR) \
+	$(OUTPUT_PATH) \
+	$(OUTPUT_DIR)/sha256sums \
+	$(FW_IMAGES_LINK_PATH) \
+	$(FW_IMAGES_DIR)/sha256sums \
+	$(FW_IMAGES_HEX_PATH)
 
-bin: $(BIN_FILENAME)
+$(OUTPUT_DIR):
+	mkdir -p $(OUTPUT_DIR)
 
-$(FW_DIR):
-	mkdir -p $(FW_DIR)
+$(OUTPUT_PATH): $(OUTPUT_DIR)
+	flashrom_dump $(OUTPUT_PATH) | $(TEE)
+	git -C $(OUTPUT_DIR) stash
+	git -C $(OUTPUT_DIR) add $(OUTPUT_PATH)
+	git -C $(OUTPUT_DIR) commit -m "Added $(FLAVOR) firmware for $(DEV_TAG)"
+	git -C $(OUTPUT_DIR) push
+	git -C $(OUTPUT_DIR) stash pop || true
 
-$(RESET_BIN_FILENAME): $(RESET_BIN_PATH)
-	ln -s $(RESET_BIN_PATH) $(RESET_BIN_FILENAME)
-	LANG=C bin2hex $(RESET_BIN_FILENAME) | $(TEE)
+$(OUTPUT_DIR)/sha256sums: $(OUTPUT_PATH)
+	cd $(OUTPUT_DIR) && sha256sum $(OUTPUT_PATH) >> sha256sums
+	git -C $(OUTPUT_DIR) stash
+	git -C $(OUTPUT_DIR) add sha256sums
+	git -C $(OUTPUT_DIR) commit -m "Updated sha256sums $(OUTPUT_FILENAME)"
+	git -C $(OUTPUT_DIR) push
+	git -C $(OUTPUT_DIR) stash pop || true
 
-$(RESET_BIN_PATH): $(FW_DIR)
-	flashrom_dump $(RESET_BIN_PATH) | $(TEE)
+$(FW_IMAGES_LINK_PATH): $(OUTPUT_PATH)
+	ln -sf $(OUTPUT_PATH) $(FW_IMAGES_LINK_PATH)
 
-$(BIN_FILENAME): $(BIN_PATH)
-	ln -s $(BIN_PATH) $(BIN_FILENAME)
-	LANG=C bin2hex $(BIN_FILENAME) | $(TEE)
+$(FW_IMAGES_DIR)/sha256sums: $(FW_IMAGES_LINK_PATH)
+	cd $(FW_IMAGES_DIR) && sha256sum $(FW_IMAGES_LINK_PATH) >> sha256sums
 
-$(BIN_PATH): $(FW_DIR)
-	flashrom_dump $(BIN_PATH) | $(TEE)
+$(FW_IMAGES_HEX_PATH): $(FW_IMAGES_LINK_PATH)
+	LANG=C bin2hex $(OUTPUT_FILENAME) | $(TEE)
