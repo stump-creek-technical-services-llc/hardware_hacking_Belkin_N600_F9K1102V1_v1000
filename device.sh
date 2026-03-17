@@ -6,18 +6,10 @@
 #   . device.sh
 #   echo "Nice ${DEV_NAME} you have there."
 
-export DEV_MFR=GizmoTek
-export DEV_NAME=Gizmo
-export DEV_PN=1234
-export DEV_VER=1
+export DEV_MFR=Belkin
+export DEV_NAME=N600
+export DEV_PN=F9K1102v1
+export DEV_VER=1000
 
-export DEV_TAG=GizmoTek_Gizmo_1234_v1
-export DEV_TAG_SC=gizmotek_gizmo_1234_v1
-
-export FW_RESET_FILENAME=${DEV_TAG_SC}.reset.bin
-export FW_FILENAME=${DEV_TAG_SC}.bin
-export FW_UPDATE_FILENAME=${DEV_TAG_SC}.update.bin
-
-export FW_RESET_PATH=firmware-images/${FW_RESET_FILENAME}
-export FW_PATH=firmware-images/${FW_FILENAME}
-export FW_UPDATE_PATH=firmware-images/${FW_UPDATE_FILENAME}
+export DEV_TAG=Belkin_N600_F9K1102v1_v1000
+export DEV_TAG_SC=belkin_n600_f9k1102v1_v1000
