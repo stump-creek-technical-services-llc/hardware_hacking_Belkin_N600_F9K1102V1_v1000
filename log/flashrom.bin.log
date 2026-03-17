@@ -1,0 +1,166 @@
+Reading flash, first pass
+---------
+flashrom v1.6.0 on Darwin 25.3.0 (arm64)
+flashrom is free software, get the source code at https://flashrom.org
+
+flashrom was built with LLVM Clang 17.0.0 (clang-1700.0.13.3), little endian
+Command line (7 args): flashrom -p serprog:dev=/dev/tty.usbmodem221401,spispeed=5M -V -r /Volumes/git/hardware_hacking/devices/Belkin_N600_F9K1102V1_v1000/../../firmware-copyrighted/Belkin_N600_F9K1102v1_v1000/belkin_n600_f9k1102v1_v1000.bin -c MX25L6406E/MX25L6408E
+Initializing serprog programmer
+No baudrate specified, using the hardware's defaults.
+serprog: connected - attempting to synchronize
+.
+serprog: Synchronized
+serprog: Interface version ok.
+serprog: Bus support: parallel=off, LPC=off, FWH=off, SPI=on
+Warning: Automatic command availability check failed for cmd 0x08 - won't execute cmd
+Warning: Automatic command availability check failed for cmd 0x11 - won't execute cmd
+serprog: Requested to set SPI clock frequency to 5000000 Hz. It was actually set to 5000000 Hz
+serprog: Programmer name is "pico-serprog"
+serprog: Serial buffer size is 65535
+serprog: Output drivers enabled
+The following protocols are supported: SPI.
+Probing for Macronix MX25L6406E/MX25L6408E, 8192 kB: compare_id: id1 0xc2, id2 0x2017
+Added layout entry 00000000 - 007fffff named complete flash
+Found Macronix flash chip "MX25L6406E/MX25L6408E" (8192 kB, SPI) on serprog.
+Chip status register is 0x00.
+Chip status register: Status Register Write Disable (SRWD, SRP, ...) is not set
+Chip status register: Bit 6 is not set
+Chip status register: Block Protect 3 (BP3) is not set
+Chip status register: Block Protect 2 (BP2) is not set
+Chip status register: Block Protect 1 (BP1) is not set
+Chip status register: Block Protect 0 (BP0) is not set
+Chip status register: Write Enable Latch (WEL) is not set
+Chip status register: Write In Progress (WIP/BUSY) is not set
+This chip may contain one-time programmable memory. flashrom cannot read
+and may never be able to write it, hence it may not be able to completely
+clone the contents of this chip (see man page for details).
+Skipping writeprotect-based unlocking for read/verify operations.
+Reading flash... read_flash:  region (00000000..0x7fffff) is readable, reading range (00000000..0x7fffff).
+done.
+serprog: Output drivers disabled
+---------
+Reading flash, verification pass
+---------
+flashrom v1.6.0 on Darwin 25.3.0 (arm64)
+flashrom is free software, get the source code at https://flashrom.org
+
+flashrom was built with LLVM Clang 17.0.0 (clang-1700.0.13.3), little endian
+Command line (7 args): flashrom -p serprog:dev=/dev/tty.usbmodem221401,spispeed=5M -V -r /Volumes/git/hardware_hacking/devices/Belkin_N600_F9K1102V1_v1000/../../firmware-copyrighted/Belkin_N600_F9K1102v1_v1000/belkin_n600_f9k1102v1_v1000.bin.verification -c MX25L6406E/MX25L6408E
+Initializing serprog programmer
+No baudrate specified, using the hardware's defaults.
+serprog: connected - attempting to synchronize
+.
+serprog: Synchronized
+serprog: Interface version ok.
+serprog: Bus support: parallel=off, LPC=off, FWH=off, SPI=on
+Warning: Automatic command availability check failed for cmd 0x08 - won't execute cmd
+Warning: Automatic command availability check failed for cmd 0x11 - won't execute cmd
+serprog: Requested to set SPI clock frequency to 5000000 Hz. It was actually set to 5000000 Hz
+serprog: Programmer name is "pico-serprog"
+serprog: Serial buffer size is 65535
+serprog: Output drivers enabled
+The following protocols are supported: SPI.
+Probing for Macronix MX25L6406E/MX25L6408E, 8192 kB: compare_id: id1 0xc2, id2 0x2017
+Added layout entry 00000000 - 007fffff named complete flash
+Found Macronix flash chip "MX25L6406E/MX25L6408E" (8192 kB, SPI) on serprog.
+Chip status register is 0x00.
+Chip status register: Status Register Write Disable (SRWD, SRP, ...) is not set
+Chip status register: Bit 6 is not set
+Chip status register: Block Protect 3 (BP3) is not set
+Chip status register: Block Protect 2 (BP2) is not set
+Chip status register: Block Protect 1 (BP1) is not set
+Chip status register: Block Protect 0 (BP0) is not set
+Chip status register: Write Enable Latch (WEL) is not set
+Chip status register: Write In Progress (WIP/BUSY) is not set
+This chip may contain one-time programmable memory. flashrom cannot read
+and may never be able to write it, hence it may not be able to completely
+clone the contents of this chip (see man page for details).
+Skipping writeprotect-based unlocking for read/verify operations.
+Reading flash... read_flash:  region (00000000..0x7fffff) is readable, reading range (00000000..0x7fffff).
+done.
+serprog: Output drivers disabled
+---------
+Good read.
+Reading flash, first pass
+---------
+flashrom v1.6.0 on Darwin 25.3.0 (arm64)
+flashrom is free software, get the source code at https://flashrom.org
+
+flashrom was built with LLVM Clang 17.0.0 (clang-1700.0.13.3), little endian
+Command line (7 args): flashrom -p serprog:dev=/dev/tty.usbmodem221401,spispeed=5M -V -r /Volumes/git/hardware_hacking/devices/Belkin_N600_F9K1102V1_v1000/../../firmware-copyrighted/Belkin_N600_F9K1102v1_v1000/belkin_n600_f9k1102v1_v1000.bin -c MX25L6406E/MX25L6408E
+Initializing serprog programmer
+No baudrate specified, using the hardware's defaults.
+serprog: connected - attempting to synchronize
+.
+serprog: Synchronized
+serprog: Interface version ok.
+serprog: Bus support: parallel=off, LPC=off, FWH=off, SPI=on
+Warning: Automatic command availability check failed for cmd 0x08 - won't execute cmd
+Warning: Automatic command availability check failed for cmd 0x11 - won't execute cmd
+serprog: Requested to set SPI clock frequency to 5000000 Hz. It was actually set to 5000000 Hz
+serprog: Programmer name is "pico-serprog"
+serprog: Serial buffer size is 65535
+serprog: Output drivers enabled
+The following protocols are supported: SPI.
+Probing for Macronix MX25L6406E/MX25L6408E, 8192 kB: compare_id: id1 0xc2, id2 0x2017
+Added layout entry 00000000 - 007fffff named complete flash
+Found Macronix flash chip "MX25L6406E/MX25L6408E" (8192 kB, SPI) on serprog.
+Chip status register is 0x00.
+Chip status register: Status Register Write Disable (SRWD, SRP, ...) is not set
+Chip status register: Bit 6 is not set
+Chip status register: Block Protect 3 (BP3) is not set
+Chip status register: Block Protect 2 (BP2) is not set
+Chip status register: Block Protect 1 (BP1) is not set
+Chip status register: Block Protect 0 (BP0) is not set
+Chip status register: Write Enable Latch (WEL) is not set
+Chip status register: Write In Progress (WIP/BUSY) is not set
+This chip may contain one-time programmable memory. flashrom cannot read
+and may never be able to write it, hence it may not be able to completely
+clone the contents of this chip (see man page for details).
+Skipping writeprotect-based unlocking for read/verify operations.
+Reading flash... read_flash:  region (00000000..0x7fffff) is readable, reading range (00000000..0x7fffff).
+done.
+serprog: Output drivers disabled
+---------
+Reading flash, verification pass
+---------
+flashrom v1.6.0 on Darwin 25.3.0 (arm64)
+flashrom is free software, get the source code at https://flashrom.org
+
+flashrom was built with LLVM Clang 17.0.0 (clang-1700.0.13.3), little endian
+Command line (7 args): flashrom -p serprog:dev=/dev/tty.usbmodem221401,spispeed=5M -V -r /Volumes/git/hardware_hacking/devices/Belkin_N600_F9K1102V1_v1000/../../firmware-copyrighted/Belkin_N600_F9K1102v1_v1000/belkin_n600_f9k1102v1_v1000.bin.verification -c MX25L6406E/MX25L6408E
+Initializing serprog programmer
+No baudrate specified, using the hardware's defaults.
+serprog: connected - attempting to synchronize
+.
+serprog: Synchronized
+serprog: Interface version ok.
+serprog: Bus support: parallel=off, LPC=off, FWH=off, SPI=on
+Warning: Automatic command availability check failed for cmd 0x08 - won't execute cmd
+Warning: Automatic command availability check failed for cmd 0x11 - won't execute cmd
+serprog: Requested to set SPI clock frequency to 5000000 Hz. It was actually set to 5000000 Hz
+serprog: Programmer name is "pico-serprog"
+serprog: Serial buffer size is 65535
+serprog: Output drivers enabled
+The following protocols are supported: SPI.
+Probing for Macronix MX25L6406E/MX25L6408E, 8192 kB: compare_id: id1 0xc2, id2 0x2017
+Added layout entry 00000000 - 007fffff named complete flash
+Found Macronix flash chip "MX25L6406E/MX25L6408E" (8192 kB, SPI) on serprog.
+Chip status register is 0x00.
+Chip status register: Status Register Write Disable (SRWD, SRP, ...) is not set
+Chip status register: Bit 6 is not set
+Chip status register: Block Protect 3 (BP3) is not set
+Chip status register: Block Protect 2 (BP2) is not set
+Chip status register: Block Protect 1 (BP1) is not set
+Chip status register: Block Protect 0 (BP0) is not set
+Chip status register: Write Enable Latch (WEL) is not set
+Chip status register: Write In Progress (WIP/BUSY) is not set
+This chip may contain one-time programmable memory. flashrom cannot read
+and may never be able to write it, hence it may not be able to completely
+clone the contents of this chip (see man page for details).
+Skipping writeprotect-based unlocking for read/verify operations.
+Reading flash... read_flash:  region (00000000..0x7fffff) is readable, reading range (00000000..0x7fffff).
+done.
+serprog: Output drivers disabled
+---------
+Good read.
